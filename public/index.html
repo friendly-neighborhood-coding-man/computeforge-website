@@ -33,7 +33,9 @@ GET  /v1/me/performance</code></pre><p>Design preview only. These routes are not
   </div>
   <p class="signal-compare-note"><strong>What a planner could do:</strong> The selected cohort is 12 index points above the full group. That difference is a reason to investigate capacity scenarios alongside internal telemetry, not a reason to add capacity on its own.</p>
   <details class="signal-compare-method"><summary>How would we test whether the cohort helps?</summary>
-    <p>Set the selection rule and freeze cohort membership using previously resolved forecasts before evaluating later targets. Score all three methods on the same held-out target windows using absolute error. Report the number of evaluated targets and flag or withhold the cohort estimate when support is too small.</p>
+    <p><strong>Compare on equal terms.</strong> Set the selection rule in advance and use only outcomes resolved before the forecast cutoff. Compare each aggregate with a simple baseline on the same later target windows. Report mean absolute error (MAE), the average miss in index points, and signed bias, whether forecasts ran high or low on average.</p>
+    <p><strong>Show where evidence is missing.</strong> Report the number of scored windows and recent coverage, including weeks with no evaluation. Mark results as provisional or withhold them when evidence is sparse. Describe a persistent bias only when it recurs across periods.</p>
+    <p><strong>Keep surge results separate.</strong> Define surge windows before scoring. Once there is enough evidence, show their MAE alongside the number of windows, as a secondary result.</p>
   </details>
   <p class="signal-compare-note">All numbers and participants in this example are fictional. No live feed, realized outcomes, or accuracy advantage are shown.</p>
 </section>
